@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class TcpServer {
     private final ServerSocket serverSocket;
@@ -45,6 +46,13 @@ public class TcpServer {
                 if(actiu)System.err.println("Error "+e.getMessage());
             }finally{
                 shutdown();
+
+                try{
+                    // Espera com a 2s a que acabin els handlers.
+                    executor.awaitTermination(2, TimeUnit.SECONDS);
+                }catch(InterruptedException e){
+                    Thread.currentThread().interrupt();
+                }
             }
     }
 
