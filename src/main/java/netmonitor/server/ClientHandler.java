@@ -92,6 +92,6 @@ public class ClientHandler implements Runnable {
     }
 
     private void sendTotal(){
-        broadcaster.broadcast("TOTAL|Actualment hi ha "+registry.getTotalClients()+" connectats");
+        broadcaster.broadcast("TOTAL|Actualment hi ha "+registry.getTotalClients()+" clients connectats");
     }
 }
