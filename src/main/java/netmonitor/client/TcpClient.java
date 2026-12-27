@@ -20,6 +20,9 @@ public class TcpClient {
             listener.start();
             System.out.println("Port " + udp.getLocalPort());
 
+            //Primer ordre TCP que rep el servidor.
+            out.println("UDPPORT " + udp.getLocalPort());
+
             try{
                 while(true){
                     System.out.println("Netmonitor \n 1. Hora del servidor\n 2. Enviar un missatge\n 3. Clients conectats\n 4. BYE\n 5. Aturar servidor" );
